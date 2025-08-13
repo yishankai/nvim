@@ -58,10 +58,19 @@ vim.cmd("set completeopt +=noselect")
 
 
 vim.lsp.enable({ "lua_ls", "rust_analyzer" })
-vim.lsp.config("lua_ls", { settings = { Lua = { workspace = { library = vim.api.nvim_get_runtime_file("", true), } } } })
+
+vim.lsp.config("lua_ls", {
+	settings = {
+		Lua = {
+			workspace = {
+				library = vim.api.nvim_get_runtime_file("", true), }
+		}
+	}
+})
 
 map('i', '<c-space>', vim.lsp.completion.get)
 map('n', '<c-space>', vim.lsp.buf.hover)
+map('n', 'gd', vim.lsp.buf.definition)
 map('n', '<leader>F', vim.lsp.buf.format)
 
 require "vague".setup({
